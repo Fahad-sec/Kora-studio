@@ -34,7 +34,7 @@ export default function App() {
   }, [isLoading]);
 
   return (
-    <div className="min-h-dvh overflow-x-hidden bg-cream text-charcoal selection:bg-forest/15 selection:text-forest">
+    <div className="min-h-dvh overflow-x-hidden text-charcoal selection:bg-forest/15 selection:text-forest">
       <ScrollToTop />
 
       {/* ===== NEW: Unique Orbital Ring + Split-Panel Intro Loader ===== */}

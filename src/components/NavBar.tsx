@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { EASE_EDITORIAL } from '../data/koraData';
 
-// ===== NEW: Route links aligned with src/pages/ =====
 const PAGE_LINKS = [
   { label: 'Services', to: '/services' },
   { label: 'Work', to: '/work' },
@@ -23,21 +22,20 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Automatically close mobile menu when navigating to a new page
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
   return (
+    /* ===== UPDATED: Frosted Glass Header so the Background Shows Through ===== */
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
-          ? 'bg-cream/90 backdrop-blur-md border-b border-border/80'
-          : 'bg-cream border-b border-transparent'
+          ? 'bg-cream/80 backdrop-blur-md border-b border-border/80'
+          : 'bg-cream/55 backdrop-blur-sm border-b border-border/30'
       }`}
     >
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6">
-        {/* ===== NEW: Custom Geometric Monogram Logo + Wordmark ===== */}
         <Link
           to="/"
           className="group inline-flex items-center gap-2.5 focus:outline-none"
@@ -69,7 +67,6 @@ export function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop Navigation */}
         <nav className="hidden items-center gap-8 md:flex">
           {PAGE_LINKS.map((link) => {
             const active = pathname === link.to;
@@ -89,7 +86,6 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Desktop CTA + Mobile Hamburger Button */}
         <div className="flex items-center gap-2">
           <Link
             to="/contact"
@@ -98,7 +94,6 @@ export function Navbar() {
             Book a Call
           </Link>
 
-          {/* ===== NEW: Mobile Menu Toggle ===== */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -110,7 +105,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* ===== NEW: Animated Mobile Navigation Drawer ===== */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
@@ -118,7 +112,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
-            className="overflow-hidden border-t border-border bg-cream md:hidden"
+            className="overflow-hidden border-t border-border bg-cream/95 backdrop-blur-md md:hidden"
           >
             <div className="flex flex-col gap-1 px-4 py-4">
               {PAGE_LINKS.map((link) => {
